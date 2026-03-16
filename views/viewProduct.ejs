@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product List</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 40px; 
+            background-color: #f8f9fa; 
+        }
+        h1 { 
+            color: #343a40; 
+        }
+        
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            background: white; 
+            border-radius: 8px; 
+            overflow: hidden; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+        }
+        th, td { 
+            padding: 15px; 
+            text-align: left; 
+            border-bottom: 1px solid #eee; 
+        }
+        th { 
+            background-color: #007bff; 
+            color: white; 
+            text-transform: uppercase; 
+            font-size: 14px; 
+        }
+        tr:hover { 
+            background-color: #f1f1f1; 
+        }
+
+
+        .btn { 
+            padding: 8px 16px; 
+            border-radius: 4px; 
+            text-decoration: none; 
+            font-size: 14px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            border: none;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn-add { background-color: #28a745; color: white; margin-bottom: 20px; }
+        .btn-add:hover { background-color: #218838; }
+
+        .btn-edit { background-color: #ffc107; color: #212529; }
+        .btn-edit:hover { background-color: #e0a800; }
+
+        .btn-delete { background-color: #dc3545; color: white; }
+        .btn-delete:hover { background-color: #c82333; }
+
+        .actions { display: flex; gap: 10px; align-items: center; }
+    </style>
+</head>
+<body>
+
+    <h1> Product Management</h1>
+    
+    <a href="/add-product" class="btn btn-add">+ Add New Product</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (products.length > 0) { %>
+                <% products.forEach(product => { %>
+                <tr>
+                    <td><%= product.name %></td>
+                    <td>$<%= product.price %></td>
+                    <td class="actions">
+                        <a href="/products/edit/<%= product._id %>" class="btn btn-edit">Edit</a>
+                        
+                        <form action="/products/<%= product._id %>?_method=DELETE" method="POST" style="margin:0;">
+                            <button type="submit" class="btn btn-delete" onclick="return confirm('Pakka delete karna hai?')">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                <% }) %>
+            <% } else { %>
+                <tr>
+                    <td colspan="3" style="text-align: center;">Koi products nahi mile!</td>
+                </tr>
+            <% } %>
+        </tbody>
+    </table>
+
+</body>
+</html>

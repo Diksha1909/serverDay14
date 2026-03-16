@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Add User</title>
+
+        <style>
+
+            body{
+                font-family: Arial, sans-serif;
+                background:#f4f6f9;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                height:100vh;
+            }
+
+            .container{
+                background:white;
+                padding:30px;
+                border-radius:8px;
+                width:350px;
+                box-shadow:0 4px 10px rgba(0,0,0,0.1);
+            }
+
+            h2{
+                text-align:center;
+                margin-bottom:20px;
+            }
+
+            label{
+                font-weight:bold;
+            }
+
+            input, select{
+                width:100%;
+                padding:8px;
+                margin-top:5px;
+                margin-bottom:15px;
+                border:1px solid #ccc;
+                border-radius:4px;
+            }
+
+            button{
+                width:100%;
+                padding:10px;
+                background:#007BFF;
+                color:white;
+                border:none;
+                border-radius:5px;
+                font-size:16px;
+                cursor:pointer;
+            }
+
+            button:hover{
+                background:#0056b3;
+            }
+
+        </style>
+
+    </head>
+
+    <body>
+
+        <div class="container">
+
+            <h2>Add User</h2>
+
+            <form action="/users" method="POST">
+
+                <label>Name</label>
+                <input type="text" name="name" required>
+
+                <label>Email</label>
+                <input type="email" name="email" required>
+
+                <label>Age</label>
+                <input type="number" name="age" required>
+
+                <label>Active</label>
+                <select name="isActive">
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                </select>
+
+                <button type="submit">Add User</button>
+
+            </form>
+
+        </div>
+
+    </body>
+</html>
